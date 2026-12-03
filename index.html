@@ -2043,6 +2043,187 @@ img.el-icon { object-fit: contain; display: inline-block; }
 /* 折叠状态两块高度一致 */
 .duo .forecast-body, .duo .advisor-body { flex: 1 1 auto; }
 
+
+/* ============================================================
+   手机排版（≤ 700px）—— 与桌面版同一份文件，自适应
+   ============================================================ */
+@media (max-width: 700px) {
+
+  /* ---- 顶栏：品牌独占一行，控件收成一行 ---- */
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px 14px 4px;
+  }
+  .brand { gap: 10px; align-items: center; }
+  .brand-el { width: 30px; height: 30px; }
+  .brand-text h1 { font-size: 21px; letter-spacing: .02em; white-space: nowrap; }
+  .brand-sub { display: none; }
+
+  .topbar-right {
+    width: 100%;
+    gap: 7px;
+    row-gap: 7px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+  }
+  .theme-current, .mini-play, .music-toggle, .data-state { white-space: nowrap; }
+  .theme-current { padding: 6px 11px; font-size: 12.5px; }
+  .mini-play { width: 32px; height: 32px; }
+  .music-toggle { padding: 6px 10px; font-size: 12px; }
+  .data-state {
+    font-size: 10.5px;
+    padding: 6px 7px 6px 10px;
+    gap: 6px;
+    width: 100%;
+    flex: 1 1 100%;
+    justify-content: space-between;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .data-state > * { min-width: 0; }
+  #dataStateText {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .data-state .ghost-btn { font-size: 11px; padding: 3px 7px; }
+
+  /* ---- 防止横向溢出 ---- */
+  .topbar, .topbar-right, main, .panel, .pool-card, .pool-grid, .duo { max-width: 100%; box-sizing: border-box; }
+  .pool-card { overflow: hidden; }
+  .five-sub { max-width: 100%; }
+
+  /* ---- 主体 ---- */
+  main { padding: 10px 12px 26px; gap: 14px; }
+  .panel { padding: 16px 14px 18px; border-radius: 15px; }
+  h2 { font-size: 20px; }
+  .eyebrow { font-size: 9.5px; letter-spacing: .2em; }
+
+  /* ---- 卡池头 + 倒计时（横排四格）---- */
+  .hero-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding-bottom: 14px;
+  }
+  .hero-meta { font-size: 11.5px; margin-top: 6px; line-height: 1.65; }
+  .countdown {
+    width: 100%;
+    gap: 7px;
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+  .cd-cell b { line-height: 1.05; }
+  .cd-cell {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 9px 4px 7px;
+  }
+  .cd-cell b { font-size: 20px; }
+  .cd-cell span { font-size: 9px; letter-spacing: .08em; }
+  .cd-label { font-size: 9.5px; text-align: left; margin-top: 6px; }
+
+  /* ---- 卡池卡片：单列 ---- */
+  .pool-grid { grid-template-columns: 1fr !important; gap: 10px; margin-top: 13px; }
+  .pool-card { padding: 13px 13px; }
+  .pool-title { font-size: 15.5px; margin-bottom: 9px; }
+  .avatar { width: 44px; height: 44px; flex: 0 0 44px; font-size: 16px; }
+  .five-name { font-size: 17px; }
+  .five-main, .five { min-width: 0; }
+  .five-sub {
+    display: flex;
+    flex-wrap: wrap;
+    white-space: normal;
+    font-size: 10.5px;
+    letter-spacing: .04em;
+    line-height: 1.4;
+  }
+  .chip { font-size: 11px; padding: 3px 8px; }
+  .weapon-line { font-size: 12px; }
+  .el-badge { width: 18px; height: 18px; }
+  .el-badge .el-icon { width: 11px; height: 11px; }
+
+  /* ---- 双列面板：单列 ---- */
+  .duo { grid-template-columns: 1fr; gap: 14px; }
+  /* 手机：标题独占一行，工具另起一行，避免竖排 */
+  .duo .section-head {
+    display: block;
+    min-height: 0;
+    margin-bottom: 12px;
+  }
+  .duo .section-head > div:first-child { margin-bottom: 10px; }
+  .duo .panel-tools {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .duo .panel-summary { font-size: 11px; }
+
+  /* ---- 推测区 ---- */
+  .forecast-body, .duo .forecast-body { grid-template-columns: 1fr; gap: 14px; }
+  .leak-row { padding: 7px 10px; }
+  .leak-row .leak-names { font-size: 13px; }
+  .return { padding: 9px 11px; }
+  .return .avatar { width: 34px; height: 34px; flex: 0 0 34px; }
+  .return-name { font-size: 13.5px; }
+  .return-sub { font-size: 10.5px; }
+
+  /* ---- 抽卡参谋：单列 ---- */
+  .advisor-body, .duo .advisor-body { grid-template-columns: 1fr; gap: 14px; }
+  .form { grid-template-columns: 1fr; gap: 10px; }
+  .field input[type="number"], .field input[type="text"], .field select {
+    font-size: 16px;   /* iOS 小于 16px 会自动放大页面 */
+    padding: 11px 12px;
+  }
+  .tracker { padding: 10px; }
+  .tracker-btns { gap: 7px; flex-wrap: wrap; }
+  .tracker-btns .ghost-btn { min-height: 36px; padding: 7px 12px; font-size: 12.5px; }
+  .result { padding: 15px; }
+  .big-prob { font-size: 30px; }
+  .facts li { font-size: 11.5px; }
+  .verdict-text { font-size: 12.5px; }
+
+  /* ---- 祈愿记录导入 ---- */
+  .gacha { padding: 15px 13px; }
+  .gacha-input { flex-direction: column; gap: 8px; }
+  .gacha-input .ghost-btn { width: 100%; min-height: 40px; }
+  .gacha-result { grid-template-columns: 1fr; }
+  .gacha-help { padding: 10px; }
+  .steps.inline { padding: 10px 12px 10px 24px; }
+  .steps.inline li { font-size: 11px; line-height: 1.8; }
+
+  /* ---- 播放器：底部抽屉 ---- */
+  .player {
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: 10px;
+    width: auto;
+    max-height: 66vh;
+    overflow-y: auto;
+  }
+  .vol { width: 56px; }
+  .bgm-panel { max-height: 42vh; }
+  .theme-menu { right: auto; left: 0; }
+
+  /* ---- 页脚 ---- */
+  .foot { padding: 0 14px 34px; font-size: 10.5px; }
+  .ghost-btn, .theme-item, .dev-tab { min-height: 34px; }
+}
+
+/* 超窄屏（iPhone SE / mini） */
+@media (max-width: 380px) {
+  .brand-text h1 { font-size: 19px; }
+  .cd-cell b { font-size: 17px; }
+  .panel { padding: 13px 11px 15px; }
+  h2 { font-size: 18px; }
+}
+
 </style>
 </head>
 <body>
