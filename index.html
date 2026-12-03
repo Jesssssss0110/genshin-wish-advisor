@@ -2309,6 +2309,41 @@ img.el-icon { object-fit: contain; display: inline-block; }
 .chat-input input:focus { outline: none; border-color: var(--accent); }
 .chat-input .ghost-btn { flex: 0 0 auto; padding: 9px 14px; font-size: 12.5px; }
 
+/* 聊天里的 AI 设置 */
+.chat-gear {
+  margin-left: auto;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-dim);
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1;
+}
+.chat-gear:hover { border-color: var(--accent); color: var(--accent); }
+.chat-setup {
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+}
+.chat-setup-tip { margin: 0 0 8px; font-size: 10.5px; color: var(--ink-dim); line-height: 1.6; }
+.chat-setup .field { margin-bottom: 8px; }
+.chat-setup .field label { font-size: 10.5px; color: var(--ink-dim); display: block; margin-bottom: 4px; }
+.chat-setup .field input, .chat-setup .field select {
+  width: 100%; box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit; font-size: 12.5px;
+}
+.chat-setup-actions { display: flex; gap: 7px; }
+.chat-setup-actions .ghost-btn { font-size: 11.5px; padding: 6px 12px; }
+
 </style>
 </head>
 <body>
@@ -2486,6 +2521,32 @@ img.el-icon { object-fit: contain; display: inline-block; }
           <div class="chat-who">
             <b>派蒙</b>
             <span id="chatState">在线 · 有事问派蒙吧</span>
+          </div>
+          <button class="chat-gear" id="aiCfgBtn" type="button" title="接入自己的 AI">⚙</button>
+        </div>
+
+        <div class="chat-setup" id="aiSetup" hidden>
+          <p class="chat-setup-tip">接入你自己的 AI，派蒙就能自由对话了。Key 只存在这台设备，不会上传。</p>
+          <div class="field">
+            <label for="aiProvider">服务商</label>
+            <select id="aiProvider">
+              <option value="deepseek">DeepSeek</option>
+              <option value="kimi">Kimi（月之暗面）</option>
+              <option value="dashscope">通义千问</option>
+              <option value="zhipu">智谱 GLM</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aiKey">API Key</label>
+            <input type="password" id="aiKey" placeholder="sk-..." autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="aiModel">模型名（可留空）</label>
+            <input type="text" id="aiModel" placeholder="deepseek-chat" autocomplete="off">
+          </div>
+          <div class="chat-setup-actions">
+            <button class="ghost-btn" id="aiSave" type="button">保存</button>
+            <button class="ghost-btn" id="aiClear" type="button">清除</button>
           </div>
         </div>
 
@@ -3179,6 +3240,112 @@ function paimonSay(text) {
   chatPush('paimon', text);
 }
 
+/* ── 用户自己的 AI（可选）── */
+var AI_PROVIDERS = {
+  deepseek:  { url: 'https://api.deepseek.com/chat/completions',        model: 'deepseek-chat' },
+  kimi:      { url: 'https://api.moonshot.cn/v1/chat/completions',      model: 'moonshot-v1-8k' },
+  dashscope: { url: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', model: 'qwen-plus' },
+  zhipu:     { url: 'https://open.bigmodel.cn/api/paas/v4/chat/completions', model: 'glm-4-flash' }
+};
+
+var chatHistory = [];
+
+function aiCfg() {
+  try {
+    return {
+      provider: localStorage.getItem('wish.aiProvider') || 'deepseek',
+      key: localStorage.getItem('wish.aiKey') || '',
+      model: localStorage.getItem('wish.aiModel') || ''
+    };
+  } catch (e) { return { provider: 'deepseek', key: '', model: '' }; }
+}
+
+function paimonSystemPrompt() {
+  var c = chatCtx();
+  var pct = c.prob === null ? '未知' : Math.round(c.prob * 100) + '%';
+  return [
+    '你是《原神》里的派蒙，旅行者的伙伴。说话活泼、爱用「诶嘿」「哇」「派蒙」自称，称呼用户为「旅行者」。',
+    '回答要短（一般不超过 120 字），口语化，不用 markdown 标题，不用列表符号。',
+    '你不编造游戏数据：配队、圣遗物、武器这类具体数值，如果没把握就建议用户去米游社查。',
+    '',
+    '当前情境（真实数据，可直接引用）：',
+    '卡池：' + c.version + ' ' + c.phase + '，目标角色：' + (c.target || '未选'),
+    '用户原石 ' + c.primo + '，纠缠之缘 ' + c.fate + '，已垫 ' + c.pity + ' 抽，' + (c.guar ? '大保底' : '小保底'),
+    '可抽 ' + c.pulls + ' 抽，距离硬保底 ' + Math.max(0, 90 - c.pity) + ' 抽，卡池还剩 ' + c.daysLeft + ' 天',
+    '本地模型算出的到手概率：' + pct,
+    '用户是否已有该角色：' + (c.owned ? '已有' : '没有')
+  ].join('\n');
+}
+
+function askAI(text) {
+  var cc = aiCfg();
+  var prov = AI_PROVIDERS[cc.provider] || AI_PROVIDERS.deepseek;
+  var model = cc.model || prov.model;
+
+  chatHistory.push({ role: 'user', content: text });
+  var msgs = [{ role: 'system', content: paimonSystemPrompt() }]
+    .concat(chatHistory.slice(-8));
+
+  return fetch(prov.url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cc.key },
+    body: JSON.stringify({ model: model, messages: msgs, temperature: 0.85, max_tokens: 500 })
+  }).then(function (r) {
+    if (!r.ok) {
+      return r.text().then(function (t) {
+        throw new Error('HTTP ' + r.status + (t ? ' ' + t.slice(0, 100) : ''));
+      });
+    }
+    return r.json();
+  }).then(function (j) {
+    var txt = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
+    txt = txt.trim();
+    if (!txt) throw new Error('返回为空');
+    chatHistory.push({ role: 'assistant', content: txt });
+    return txt;
+  });
+}
+
+function initAISetup() {
+  var btn = $('aiCfgBtn'), box = $('aiSetup');
+  var sel = $('aiProvider'), keyIn = $('aiKey'), modelIn = $('aiModel');
+  var save = $('aiSave'), clear = $('aiClear'), stateEl = $('chatState');
+  if (!btn || !box) return;
+
+  var c = aiCfg();
+  if (sel) sel.value = c.provider;
+  if (keyIn) keyIn.value = c.key;
+  if (modelIn) modelIn.value = c.model;
+
+  function paintState() {
+    if (!stateEl) return;
+    var cc = aiCfg();
+    stateEl.textContent = cc.key ? ('已接入 ' + (cc.provider === 'deepseek' ? 'DeepSeek' : cc.provider === 'kimi' ? 'Kimi' : cc.provider === 'dashscope' ? '通义' : 'GLM')) : '在线 · 有事问派蒙吧';
+  }
+  paintState();
+
+  btn.addEventListener('click', function () { box.hidden = !box.hidden; });
+  if (save) save.addEventListener('click', function () {
+    try {
+      localStorage.setItem('wish.aiProvider', sel.value);
+      localStorage.setItem('wish.aiKey', keyIn.value.trim());
+      localStorage.setItem('wish.aiModel', modelIn.value.trim());
+      box.hidden = true;
+      paintState();
+      paimonSay('诶嘿，接上啦！现在派蒙可以自由跟你聊天了，想问什么都行～');
+    } catch (e) { alert('保存失败：' + e.message); }
+  });
+  if (clear) clear.addEventListener('click', function () {
+    try {
+      localStorage.removeItem('wish.aiKey');
+      localStorage.removeItem('wish.aiModel');
+      keyIn.value = ''; modelIn.value = '';
+      paintState();
+      paimonSay('好的，派蒙把 key 忘掉了。现在只能用本地的算法回答你咯～');
+    } catch (e) { }
+  });
+}
+
 function initChat() {
   var log = $('chatLog'), input = $('chatInput'), send = $('chatSend'), quick = $('chatQuick');
   if (!log) return;
@@ -3190,7 +3357,27 @@ function initChat() {
     if (!text) return;
     chatPush('me', text);
     if (input) input.value = '';
-    paimonSay(paimonLocalReply(text));
+
+    var cc = aiCfg();
+    if (!cc.key) {
+      paimonSay(paimonLocalReply(text));
+      return;
+    }
+
+    // 有 key：走真 AI，失败时退回本地回答
+    var log = $('chatLog');
+    var typing = document.createElement('div');
+    typing.className = 'chat-msg is-paimon is-typing';
+    typing.innerHTML = '<div class="chat-bubble"><i></i><i></i><i></i></div>';
+    if (log) { log.appendChild(typing); log.scrollTop = log.scrollHeight; }
+
+    askAI(text).then(function (reply) {
+      if (typing.parentNode) typing.parentNode.removeChild(typing);
+      chatPush('paimon', reply);
+    }).catch(function (err) {
+      if (typing.parentNode) typing.parentNode.removeChild(typing);
+      chatPush('paimon', '呜……派蒙连接失败了（' + err.message + '）。先用本地算法回答你：\n' + paimonLocalReply(text));
+    });
   }
 
   if (send) send.addEventListener('click', function () { ask(input ? input.value : ''); });
@@ -3968,6 +4155,7 @@ function boot() {
   try { initGacha(); } catch (e) { console.error('祈愿记录模块初始化失败', e); }
   try { initForecastToggle(); } catch (e) { console.error('推测区收纳初始化失败', e); }
   try { initAdvisorToggle(); } catch (e) { console.error('参谋区收纳初始化失败', e); }
+  try { initAISetup(); } catch (e) { console.error('AI 设置初始化失败', e); }
   try { initChat(); } catch (e) { console.error('派蒙聊天初始化失败', e); }
 
   $('refreshBtn').addEventListener('click', function () {
