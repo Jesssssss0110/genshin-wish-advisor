@@ -1,0 +1,657 @@
+{
+  "updated": "2026-12-03T22:29:56.775223+08:00",
+  "source": "miyouverse.reh.tw",
+  "current": {
+    "version": "7.2",
+    "phase": 2,
+    "start": "2026-11-24T18:00:00+08:00",
+    "end": "2026-12-15T14:59:00+08:00",
+    "url": "https://miyouverse.reh.tw/archives/10911",
+    "title": "7.2版本活动祈愿公告第二期",
+    "characters": [
+      {
+        "title": "华黍由仪",
+        "five": [
+          {
+            "name": "兹白",
+            "element": "岩"
+          }
+        ],
+        "four": [
+          {
+            "name": "叶洛亚",
+            "element": "岩"
+          },
+          {
+            "name": "爱诺",
+            "element": "水"
+          },
+          {
+            "name": "凝光",
+            "element": "岩"
+          }
+        ]
+      },
+      {
+        "title": "呀吼吼博物志",
+        "five": [
+          {
+            "name": "莉奈娅",
+            "element": "岩"
+          }
+        ],
+        "four": [
+          {
+            "name": "叶洛亚",
+            "element": "岩"
+          },
+          {
+            "name": "爱诺",
+            "element": "水"
+          },
+          {
+            "name": "凝光",
+            "element": "岩"
+          }
+        ]
+      }
+    ],
+    "weapons": {
+      "five": [
+        "朏魄含光",
+        "霜结的誓金枝"
+      ],
+      "four": [
+        "便携动力锯",
+        "祭礼剑"
+      ]
+    },
+    "mixed": [
+      "瓦雷莎",
+      "恰斯卡",
+      "希诺宁",
+      "玛拉妮",
+      "基尼奇"
+    ]
+  },
+  "history": [
+    {
+      "version": "5.1",
+      "phase": 1,
+      "start": null,
+      "end": "2024-10-29T17:59:00+08:00",
+      "url": "https://miyouverse.reh.tw/archives/6946",
+      "title": "5.1版本活动祈愿公告第一期",
+      "characters": [
+        {
+          "title": "煅火的祝赐",
+          "five": [
+            {
+              "name": "希诺宁",
+              "element": "岩"
+            }
+          ],
+          "four": [
+            {
+              "name": "多莉",
+              "element": "雷"
+            },
+            {
+              "name": "坎蒂丝",
+              "element": "水"
+            },
+            {
+              "name": "柯莱",
+              "element": "草"
+            }
+          ]
+        },
+        {
+          "title": "千云繪羽织",
+          "five": [
+            {
+              "name": "千织",
+              "element": "岩"
+            }
+          ],
+          "four": [
+            {
+              "name": "多莉",
+              "element": "雷"
+            },
+            {
+              "name": "坎蒂丝",
+              "element": "水"
+            },
+            {
+              "name": "柯莱",
+              "element": "草"
+            }
+          ]
+        }
+      ],
+      "weapons": {
+        "five": [
+          "岩峰巡歌",
+          "有乐御帘切"
+        ],
+        "four": [
+          "祭礼大剑"
+        ]
+      },
+      "mixed": []
+    },
+    {
+      "version": "5.1",
+      "phase": 2,
+      "start": "2024-10-29T18:00:00+08:00",
+      "end": "2024-11-19T14:59:00+08:00",
+      "url": "https://miyouverse.reh.tw/archives/7056",
+      "title": "5.1版本活动祈愿公告第二期",
+      "characters": [
+        {
+          "title": "月草的赐慧",
+          "five": [
+            {
+              "name": "纳西妲",
+              "element": "草"
+            }
+          ],
+          "four": [
+            {
+              "name": "赛索斯",
+              "element": "雷"
+            },
+            {
+              "name": "行秋",
+              "element": "水"
+            },
+            {
+              "name": "久岐忍",
+              "element": "雷"
+            }
+          ]
+        },
+        {
+          "title": "赤團开时",
+          "five": [
+            {
+              "name": "胡桃",
+              "element": "火"
+            }
+          ],
+          "four": [
+            {
+              "name": "赛索斯",
+              "element": "雷"
+            },
+            {
+              "name": "行秋",
+              "element": "水"
+            },
+            {
+              "name": "久岐忍",
+              "element": "雷"
+            }
+          ]
+        }
+      ],
+      "weapons": {
+        "five": [
+          "千夜浮梦",
+          "护摩之杖"
+        ],
+        "four": [
+          "硕果钩",
+          "匣里龙吟"
+        ]
+      },
+      "mixed": []
+    },
+    {
+      "version": "5.2",
+      "phase": 1,
+      "start": "2024-11-19T14:59:00+08:00",
+      "end": "2024-12-10T17:59:00+08:00",
+      "url": "https://miyouverse.reh.tw/archives/7215",
+      "title": "5.2版本活动祈愿公告第一期",
+      "characters": [
+        {
+          "title": "飲羽散红",
+          "five": [
+            {
+              "name": "恰斯卡",
+              "element": "風"
+            }
+          ],
+          "four": [
+            {
+              "name": "欧洛伦",
+              "element": "雷"
+            },
+            {
+              "name": "砂糖",
+              "element": "風"
+            },
+            {
+              "name": "芭芭拉",
+              "element": "水"
+            }
+          ]
+        },
+        {
+          "title": "光与影的戲术",
+          "five": [
+            {
+              "name": "林尼",
+              "element": "火"
+            }
+          ],
+          "four": [
+            {
+              "name": "欧洛伦",
+              "element": "雷"
+            },
+            {
+              "name": "砂糖",
+              "element": "風"
+            },
+            {
+              "name": "芭芭拉",
+              "element": "水"
+            }
+          ]
+        }
+      ],
+      "weapons": {
+        "five": [
+          "星鹫赤羽",
+          "最初的大魔术"
+        ],
+        "four": [
+          "乘浪的回旋",
+          "笛剑"
+        ]
+      },
+      "mixed": [],
+      "startInferred": true
+    },
+    {
+      "version": "3.4",
+      "phase": 1,
+      "start": "2024-12-10T17:59:00+08:00",
+      "end": "2025-11-11T17:59:00+08:00",
+      "url": "https://miyouverse.reh.tw/archives/8974",
+      "title": "「月之二」版本活动祈愿公告第一期",
+      "characters": [
+        {
+          "title": "赤砂的誘言",
+          "five": [
+            {
+              "name": "奈芙尔",
+              "element": "草"
+            }
+          ],
+          "four": [
+            {
+              "name": "行秋",
+              "element": "水"
+            },
+            {
+              "name": "柯莱",
+              "element": "草"
+            },
+            {
+              "name": "瑶瑶",
+              "element": "草"
+            }
+          ]
+        },
+        {
+          "title": "眾水的颂诗",
+          "five": [
+            {
+              "name": "芙宁娜",
+              "element": "水"
+            }
+          ],
+          "four": [
+            {
+              "name": "行秋",
+              "element": "水"
+            },
+            {
+              "name": "柯莱",
+              "element": "草"
+            },
+            {
+              "name": "瑶瑶",
+              "element": "草"
+            }
+          ]
+        }
+      ],
+      "weapons": {
+        "five": [
+          "真语秘匣",
+          "静水流涌之辉"
+        ],
+        "four": [
+          "织月者的曙色",
+          "钟剑"
+        ]
+      },
+      "mixed": [],
+      "startInferred": true
+    },
+    {
+      "version": "1.6",
+      "phase": 1,
+      "start": "2025-11-11T17:59:00+08:00",
+      "end": "2025-12-23T17:59:00+08:00",
+      "url": "https://miyouverse.reh.tw/archives/9175",
+      "title": "「月之三」版本活动祈愿公告第一期",
+      "characters": [
+        {
+          "title": "白礜赤成",
+          "five": [
+            {
+              "name": "杜林",
+              "element": "火"
+            }
+          ],
+          "four": [
+            {
+              "name": "雅珂达",
+              "element": "風"
+            },
+            {
+              "name": "班尼特",
+              "element": "火"
+            },
+            {
+              "name": "珐露珊",
+              "element": "風"
+            }
+          ]
+        },
+        {
+          "title": "杯装之诗",
+          "five": [
+            {
+              "name": "温迪",
+              "element": "風"
+            }
+          ],
+          "four": [
+            {
+              "name": "雅珂达",
+              "element": "風"
+            },
+            {
+              "name": "班尼特",
+              "element": "火"
+            },
+            {
+              "name": "珐露珊",
+              "element": "風"
+            }
+          ]
+        }
+      ],
+      "weapons": {
+        "five": [
+          "黑蚀",
+          "黎明破晓之史"
+        ],
+        "four": [
+          "暗巷闪光",
+          "雨裁"
+        ]
+      },
+      "mixed": [],
+      "startInferred": true
+    },
+    {
+      "version": "7.1",
+      "phase": 1,
+      "start": "2025-12-23T17:59:00+08:00",
+      "end": "2026-10-13T17:59:00+08:00",
+      "url": "https://miyouverse.reh.tw/archives/10407",
+      "title": "7.1版本活动祈愿公告第一期",
+      "characters": [
+        {
+          "title": "煦风欢舞时",
+          "five": [
+            {
+              "name": "薇斯纳",
+              "element": "風"
+            }
+          ],
+          "four": [
+            {
+              "name": "迪奥娜",
+              "element": "冰"
+            },
+            {
+              "name": "珐露珊",
+              "element": "風"
+            },
+            {
+              "name": "重云",
+              "element": "冰"
+            }
+          ]
+        },
+        {
+          "title": "涌浪敘歌",
+          "five": [
+            {
+              "name": "沃雅妮莎",
+              "element": "水"
+            }
+          ],
+          "four": [
+            {
+              "name": "迪奥娜",
+              "element": "冰"
+            },
+            {
+              "name": "珐露珊",
+              "element": "風"
+            },
+            {
+              "name": "重云",
+              "element": "冰"
+            }
+          ]
+        }
+      ],
+      "weapons": {
+        "five": [
+          "蝶变",
+          "漩流颂歌"
+        ],
+        "four": [
+          "新枝",
+          "西风大剑"
+        ]
+      },
+      "mixed": [],
+      "startInferred": true
+    },
+    {
+      "version": "7.1",
+      "phase": 2,
+      "start": "2026-10-13T18:00:00+08:00",
+      "end": "2026-11-03T14:59:00+08:00",
+      "url": "https://miyouverse.reh.tw/archives/10503",
+      "title": "7.1版本活动祈愿公告第二期",
+      "characters": [
+        {
+          "title": "虚星临渡",
+          "five": [
+            {
+              "name": "丝柯克",
+              "element": "冰"
+            }
+          ],
+          "four": [
+            {
+              "name": "塔利雅",
+              "element": "水"
+            },
+            {
+              "name": "坎蒂丝",
+              "element": "水"
+            },
+            {
+              "name": "米卡",
+              "element": "冰"
+            }
+          ]
+        },
+        {
+          "title": "莓色香颂",
+          "five": [
+            {
+              "name": "爱可菲",
+              "element": "冰"
+            }
+          ],
+          "four": [
+            {
+              "name": "塔利雅",
+              "element": "水"
+            },
+            {
+              "name": "坎蒂丝",
+              "element": "水"
+            },
+            {
+              "name": "米卡",
+              "element": "冰"
+            }
+          ]
+        }
+      ],
+      "weapons": {
+        "five": [
+          "苍耀",
+          "香韵奏者"
+        ],
+        "four": [
+          "弥坚骨",
+          "祭礼大剑"
+        ]
+      },
+      "mixed": []
+    },
+    {
+      "version": "7.2",
+      "phase": 1,
+      "start": "2026-11-03T14:59:00+08:00",
+      "end": "2026-11-24T17:59:00+08:00",
+      "url": "https://miyouverse.reh.tw/archives/10793",
+      "title": "7.2版本活动祈愿公告第一期",
+      "characters": [
+        {
+          "title": "万序衍盈",
+          "five": [
+            {
+              "name": "米提亚",
+              "element": "雷"
+            }
+          ],
+          "four": [
+            {
+              "name": "瓦列里",
+              "element": "雷"
+            },
+            {
+              "name": "夏洛蒂",
+              "element": "冰"
+            },
+            {
+              "name": "萝莎莉亚",
+              "element": "冰"
+            }
+          ]
+        },
+        {
+          "title": "眾水的颂诗",
+          "five": [
+            {
+              "name": "芙宁娜",
+              "element": "水"
+            }
+          ],
+          "four": [
+            {
+              "name": "瓦列里",
+              "element": "雷"
+            },
+            {
+              "name": "夏洛蒂",
+              "element": "冰"
+            },
+            {
+              "name": "萝莎莉亚",
+              "element": "冰"
+            }
+          ]
+        }
+      ],
+      "weapons": {
+        "five": [
+          "秘星典谕",
+          "静水流涌之辉"
+        ],
+        "four": [
+          "船坞长剑",
+          "雨裁"
+        ]
+      },
+      "mixed": [],
+      "startInferred": true
+    }
+  ],
+  "leaks": [
+    {
+      "version": "7.3",
+      "phase": "上半",
+      "names": [
+        "冰神"
+      ],
+      "confidence": 0.75,
+      "note": "爆料称 7.3 上半为冰系新五星「冰神」：0 命自带护盾（护盾偏脆），定位偏功能型辅助，主打减抗与叠层，与星扩散/星超导体系相关。",
+      "source": "17173 社区爆料汇总",
+      "date": "2026-09-28"
+    },
+    {
+      "version": "7.3",
+      "phase": "下半",
+      "names": [
+        "达妮卡",
+        "奥黛塔"
+      ],
+      "confidence": 0.58,
+      "note": "爆料称达妮卡（雷系盾辅）安排在 7.3 下半，与冰神错开；奥黛塔迎来首次复刻，是星烁体系的通辅。另有消息称 7.3 前瞻直播临近，届时会官方公布。",
+      "source": "17173 / kursiv.media",
+      "date": "2026-12-02"
+    },
+    {
+      "version": "7.4",
+      "phase": "",
+      "names": [
+        "璃月火系少女"
+      ],
+      "confidence": 0.3,
+      "note": "传闻 7.4 推出璃月火系新角色，与璃月「户口」体系相关。目前信息很少，可信度低，仅作参考。",
+      "source": "17173 社区爆料",
+      "date": "2026-09-28"
+    }
+  ],
+  "live": true,
+  "generated": "2026-12-03T22:29:56"
+}

@@ -2522,9 +2522,22 @@ img.el-icon { object-fit: contain; display: inline-block; }
       status: 200, headers: { 'Content-Type': 'application/json' }
     }));
   }
+  var realFetch = window.fetch ? window.fetch.bind(window) : null;
+  // 优先读同目录的 data.json（GitHub Actions 每 3 小时更新），读不到再用内嵌快照
+  function liveData() {
+    if (!realFetch) return Promise.reject(new Error('no fetch'));
+    return realFetch('data.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('no data.json'); return r.json(); })
+      .then(function (d) { if (!d || !d.current) throw new Error('bad data'); return d; });
+  }
   window.fetch = function (url) {
     url = String(url);
-    if (url.indexOf('/api/data') === 0) return ok(window.__DATA__);
+    if (url.indexOf('/api/data') === 0) {
+      return liveData().then(function (d) {
+        window.__DATA__ = d;
+        return ok(d);
+      }).catch(function () { return ok(window.__DATA__); });
+    }
     if (url.indexOf('/api/music') === 0) return ok({ local: {} });
     if (url.indexOf('/api/search') === 0) return ok({ songs: [] });
     if (url.indexOf('/api/status') === 0) return ok({ refreshing: false, lastError: null });
