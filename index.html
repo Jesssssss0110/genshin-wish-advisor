@@ -3364,11 +3364,20 @@ function askAI(text) {
   var msgs = [{ role: 'system', content: paimonSystemPrompt(text) }]
     .concat(chatHistory.slice(-8));
 
-  return fetch(prov.url, {
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = setTimeout(function () {
+    if (ctrl) ctrl.abort();
+  }, 30000);
+
+  var opts = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cc.key },
     body: JSON.stringify({ model: model, messages: msgs, temperature: 0.85, max_tokens: 800 })
-  }).then(function (r) {
+  };
+  if (ctrl) opts.signal = ctrl.signal;
+
+  return fetch(prov.url, opts).then(function (r) {
+    clearTimeout(timer);
     if (!r.ok) {
       return r.text().then(function (t) {
         throw new Error('HTTP ' + r.status + (t ? ' ' + t.slice(0, 100) : ''));
@@ -3430,40 +3439,62 @@ function initChat() {
 
   chatPush('paimon', '诶嘿！派蒙来啦～这次卡池要抽吗？把原石和保底填好，派蒙帮你算算！');
 
+  function removeTyping(node) {
+    if (node && node.parentNode) node.parentNode.removeChild(node);
+  }
+
   function ask(text) {
     text = (text || '').trim();
     if (!text) return;
     chatPush('me', text);
     if (input) input.value = '';
 
-    var cc = aiCfg();
+    var typing = null;
+    function showTyping() {
+      var log = $('chatLog');
+      typing = document.createElement('div');
+      typing.className = 'chat-msg is-paimon is-typing';
+      typing.innerHTML = '<div class="chat-bubble"><i></i><i></i><i></i></div>';
+      if (log) { log.appendChild(typing); log.scrollTop = log.scrollHeight; }
+    }
+
+    function fail(err) {
+      removeTyping(typing);
+      var msg = String((err && err.message) || err || '未知错误');
+      if ((err && err.name === 'AbortError') || /aborted/i.test(msg)) msg = '请求超时（30 秒）';
+      var hint = '';
+      if (/超时/.test(msg)) hint = '\n（网络太慢或被拦了，重发一次试试）';
+      else if (/401|Unauthorized|invalid.*key|api key/i.test(msg)) hint = '\n（key 好像填错了，点 ⚙ 检查一下）';
+      else if (/402|Insufficient|余额|balance/i.test(msg)) hint = '\n（账户余额不足，去开放平台充点钱）';
+      else if (/429|rate limit|频率/i.test(msg)) hint = '\n（请求太频繁，等几秒再试）';
+      else if (/Failed to fetch|NetworkError|network/i.test(msg)) hint = '\n（网络不通，或被浏览器拦了）';
+      else if (/返回为空|empty/i.test(msg)) hint = '\n（模型没返回内容，换个问法试试）';
+      chatPush('paimon', '呜……派蒙这边出问题了：' + msg + hint);
+    }
+
+    var cc;
+    try { cc = aiCfg(); } catch (e) { cc = { key: '' }; }
+
     if (!cc.key) {
-      paimonSay(paimonLocalReply(text));
+      try {
+        paimonSay(paimonLocalReply(text));
+      } catch (e) {
+        chatPush('paimon', '唔……派蒙脑子卡住了：' + e.message);
+      }
       return;
     }
 
-    // 有 key：走真 AI，失败时退回本地回答
-    var log = $('chatLog');
-    var typing = document.createElement('div');
-    typing.className = 'chat-msg is-paimon is-typing';
-    typing.innerHTML = '<div class="chat-bubble"><i></i><i></i><i></i></div>';
-    if (log) { log.appendChild(typing); log.scrollTop = log.scrollHeight; }
-
-    askAI(text).then(function (reply) {
-      if (typing.parentNode) typing.parentNode.removeChild(typing);
-      chatPush('paimon', reply);
-    }).catch(function (err) {
-      if (typing.parentNode) typing.parentNode.removeChild(typing);
-      var msg = String((err && err.message) || err || '未知错误');
-      var hint = '';
-      if (/401|Unauthorized|invalid.*key|api key/i.test(msg)) hint = '\n（key 好像填错了，点 ⚙ 检查一下）';
-      else if (/402|Insufficient|余额|balance/i.test(msg)) hint = '\n（账户余额不足，去开放平台充点钱）';
-      else if (/429|rate limit|频率/i.test(msg)) hint = '\n（请求太频繁，等几秒再试）';
-      else if (/timeout|network|Failed to fetch/i.test(msg)) hint = '\n（网络不通，或者被拦截了）';
-      else if (/返回为空|empty/i.test(msg)) hint = '\n（模型没返回内容，换个问法试试）';
-      chatPush('paimon', '呜……派蒙这边出问题了：' + msg + hint);
-      chatHistory.pop();
-    });
+    showTyping();
+    try {
+      askAI(text).then(function (reply) {
+        removeTyping(typing);
+        chatPush('paimon', reply);
+      }, function (err) {
+        fail(err);
+      });
+    } catch (e) {
+      fail(e);
+    }
   }
 
   if (send) send.addEventListener('click', function () { ask(input ? input.value : ''); });
