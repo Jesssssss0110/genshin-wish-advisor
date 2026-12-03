@@ -3359,7 +3359,7 @@ function askAI(text) {
   return fetch(prov.url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cc.key },
-    body: JSON.stringify({ model: model, messages: msgs, temperature: 0.85, max_tokens: 500 })
+    body: JSON.stringify({ model: model, messages: msgs, temperature: 0.85, max_tokens: 800 })
   }).then(function (r) {
     if (!r.ok) {
       return r.text().then(function (t) {
@@ -3446,7 +3446,15 @@ function initChat() {
       chatPush('paimon', reply);
     }).catch(function (err) {
       if (typing.parentNode) typing.parentNode.removeChild(typing);
-      chatPush('paimon', '呜……派蒙连接失败了（' + err.message + '）。先用本地算法回答你：\n' + paimonLocalReply(text));
+      var msg = String((err && err.message) || err || '未知错误');
+      var hint = '';
+      if (/401|Unauthorized|invalid.*key|api key/i.test(msg)) hint = '\n（key 好像填错了，点 ⚙ 检查一下）';
+      else if (/402|Insufficient|余额|balance/i.test(msg)) hint = '\n（账户余额不足，去开放平台充点钱）';
+      else if (/429|rate limit|频率/i.test(msg)) hint = '\n（请求太频繁，等几秒再试）';
+      else if (/timeout|network|Failed to fetch/i.test(msg)) hint = '\n（网络不通，或者被拦截了）';
+      else if (/返回为空|empty/i.test(msg)) hint = '\n（模型没返回内容，换个问法试试）';
+      chatPush('paimon', '呜……派蒙这边出问题了：' + msg + hint);
+      chatHistory.pop();
     });
   }
 
