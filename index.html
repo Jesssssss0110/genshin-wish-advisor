@@ -3250,6 +3250,32 @@ var AI_PROVIDERS = {
 };
 
 var chatHistory = [];
+var KNOWLEDGE = null;
+
+function loadKnowledge() {
+  if (!window.fetch) return Promise.resolve();
+  return fetch('knowledge.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (k) { if (k && k['角色']) KNOWLEDGE = k; })
+    .catch(function () { });
+}
+
+/* 从用户这句话 + 当前目标角色里，找出知识库里匹配的条目 */
+function knowledgeFor(text) {
+  if (!KNOWLEDGE) return [];
+  var names = Object.keys(KNOWLEDGE['角色']);
+  var hit = [];
+  var target = ($('fTarget') || {}).value || '';
+  names.forEach(function (n) {
+    if ((text && text.indexOf(n) >= 0) || (target && target.indexOf(n) >= 0)) {
+      var e = KNOWLEDGE['角色'][n];
+      var lines = Object.keys(e).filter(function (k) { return k.charAt(0) !== '_'; })
+        .map(function (k) { return k + '：' + e[k]; });
+      hit.push('【' + n + '】' + lines.join('；'));
+    }
+  });
+  return hit;
+}
 
 function aiCfg() {
   try {
@@ -3275,7 +3301,7 @@ function targetElement() {
   return found;
 }
 
-function paimonSystemPrompt() {
+function paimonSystemPrompt(userText) {
   var c = chatCtx();
   var pct = c.prob === null ? '未知' : Math.round(c.prob * 100) + '%';
   return [
@@ -3292,7 +3318,18 @@ function paimonSystemPrompt() {
     '可抽 ' + c.pulls + ' 抽，距离硬保底 ' + Math.max(0, 90 - c.pity) + ' 抽，卡池还剩 ' + c.daysLeft + ' 天',
     '本地模型算出的到手概率：' + pct,
     '用户是否已有该角色：' + (c.owned ? '已有' : '没有')
-  ].join('\n');
+  ].concat(knowledgeBlock(userText)).join('\n');
+}
+
+function knowledgeBlock(userText) {
+  var hit = knowledgeFor(userText);
+  if (!hit.length) return [];
+  return [
+    '',
+    '下面是开发者维护的角色资料（真实数据，优先于你的记忆使用）：',
+    hit.join('\n'),
+    '如果资料与用户的说法冲突，以资料为准；资料没写的内容，按你的常识答并说明是参考。'
+  ];
 }
 
 function askAI(text) {
@@ -3301,7 +3338,7 @@ function askAI(text) {
   var model = cc.model || prov.model;
 
   chatHistory.push({ role: 'user', content: text });
-  var msgs = [{ role: 'system', content: paimonSystemPrompt() }]
+  var msgs = [{ role: 'system', content: paimonSystemPrompt(text) }]
     .concat(chatHistory.slice(-8));
 
   return fetch(prov.url, {
@@ -4211,7 +4248,7 @@ function boot() {
     });
   });
 
-  loadCharIcons().then(function () { return loadData(false); }).then(function (d) {
+  loadKnowledge().then(function () { return loadCharIcons(); }).then(function () { return loadData(false); }).then(function (d) {
     setDataState(d);
     if (d.refreshState && d.refreshState.refreshing) {
       setTimeout(function () { loadData(true).then(setDataState); }, 6000);
