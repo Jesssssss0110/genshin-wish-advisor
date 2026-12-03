@@ -3263,17 +3263,25 @@ function loadKnowledge() {
 /* 从用户这句话 + 当前目标角色里，找出知识库里匹配的条目 */
 function knowledgeFor(text) {
   if (!KNOWLEDGE) return [];
-  var names = Object.keys(KNOWLEDGE['角色']);
   var hit = [];
   var target = ($('fTarget') || {}).value || '';
-  names.forEach(function (n) {
-    if ((text && text.indexOf(n) >= 0) || (target && target.indexOf(n) >= 0)) {
-      var e = KNOWLEDGE['角色'][n];
+
+  function collect(group, prefix) {
+    var map = KNOWLEDGE[group];
+    if (!map) return;
+    Object.keys(map).forEach(function (n) {
+      if (n.charAt(0) === '_') return;
+      var matched = (text && text.indexOf(n) >= 0) || (target && target.indexOf(n) >= 0);
+      if (!matched) return;
+      var e = map[n];
       var lines = Object.keys(e).filter(function (k) { return k.charAt(0) !== '_'; })
         .map(function (k) { return k + '：' + e[k]; });
-      hit.push('【' + n + '】' + lines.join('；'));
-    }
-  });
+      hit.push('【' + prefix + n + '】' + lines.join('；'));
+    });
+  }
+
+  collect('角色', '');
+  collect('体系', '体系·');
   return hit;
 }
 
