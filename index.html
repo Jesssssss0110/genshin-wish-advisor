@@ -3355,6 +3355,17 @@ function paimonSystemPrompt(userText) {
   return base + (kb.length ? ('\n' + kb.join('\n')) : '');
 }
 
+function knowledgeBlock(userText) {
+  var hit = knowledgeFor(userText);
+  if (!hit.length) return [];
+  return [
+    '',
+    '下面是开发者维护的角色/体系资料（真实数据，优先于你的记忆使用）：',
+    hit.join('\n'),
+    '如果资料与用户的说法冲突，以资料为准；资料没写的内容，按你的常识答并说明是参考。'
+  ];
+}
+
 function askAI(text) {
   var cc = aiCfg();
   var prov = AI_PROVIDERS[cc.provider] || AI_PROVIDERS.deepseek;
