@@ -3147,7 +3147,7 @@ function initAdvisorToggle() {
 function chatCtx() {
   var d = state.data || {};
   var cur = d.current || {};
-  var t = $('targetSelect');
+  var t = $('fTarget');
   var num = function (id) { var n = $(id); return n ? (parseInt(n.value, 10) || 0) : 0; };
   var end = cur.end ? new Date(cur.end) : null;
   var daysLeft = end ? Math.max(0, Math.ceil((end.getTime() - Date.now()) / 86400000)) : 0;
@@ -3156,7 +3156,7 @@ function chatCtx() {
     version: cur.version || '', phase: cur.phase || '',
     target: t ? t.value : '',
     primo: primo, fate: fate, pity: pity, daily: daily,
-    guar: !!($('fGuar') && $('fGuar').checked),
+    guar: !!($('fGuaranteed') && $('fGuaranteed').checked),
     owned: !!($('fOwned') && $('fOwned').checked),
     pulls: Math.floor(primo / 160) + fate,
     daysLeft: daysLeft,
@@ -3196,9 +3196,10 @@ function paimonLocalReply(q) {
     if (pct >= 35) return '派蒙觉得：**可以试试，但别上头。** 概率大约 ' + pct + '%，歪的可能性不小，抽之前想清楚哦。';
     return '派蒙建议：**先别抽，攒着。** 现在只有 ' + pct + '% 的把握，把原石留给更有把握的池子比较划算。';
   }
-  if (/配队|阵容|圣遗物|武器/.test(q)) {
-    return '配队和圣遗物这块，派蒙不敢乱编数据……网上攻略差别挺大的。' +
-      '派蒙建议你抽到之后去米游社或官方工具查一下，那边是实测数据，比派蒙靠谱！';
+  if (/配队|阵容|圣遗物|武器|培养/.test(q)) {
+    return '配队和圣遗物要聊得细，得接上 AI 才行——本地模式派蒙只能算账，不敢乱编数值。' +
+      '点右上角那个 ⚙ 填一个自己的 key，派蒙就能跟你详细聊配队了！' +
+      '（不想接的话，米游社和官方工具那边是实测数据，也很靠谱）';
   }
   if (/保底|垫/.test(q)) {
     return '你现在垫了 **' + c.pity + ' 抽**，距离 90 抽硬保底还差 **' + toHard + ' 抽**。' +
@@ -3260,16 +3261,33 @@ function aiCfg() {
   } catch (e) { return { provider: 'deepseek', key: '', model: '' }; }
 }
 
+function targetElement() {
+  var d = state.data || {};
+  var cur = d.current || {};
+  var name = ($('fTarget') || {}).value || '';
+  if (!name) return '';
+  var found = '';
+  ((cur.characters || [])).forEach(function (p) {
+    (p.five || []).concat(p.four || []).forEach(function (ch) {
+      if (ch.name === name && ch.element) found = normElement(ch.element, ch.name);
+    });
+  });
+  return found;
+}
+
 function paimonSystemPrompt() {
   var c = chatCtx();
   var pct = c.prob === null ? '未知' : Math.round(c.prob * 100) + '%';
   return [
     '你是《原神》里的派蒙，旅行者的伙伴。说话活泼、爱用「诶嘿」「哇」「派蒙」自称，称呼用户为「旅行者」。',
     '回答要短（一般不超过 120 字），口语化，不用 markdown 标题，不用列表符号。',
-    '你不编造游戏数据：配队、圣遗物、武器这类具体数值，如果没把握就建议用户去米游社查。',
+    '你可以聊配队、圣遗物、武器、培养优先级，给具体的参考方案（主词条、套装、队友搭配），',
+    '但要遵守三条：①明确这是"参考"，不是官方推荐；②如果这个角色你不熟悉（比如很新的版本角色），',
+    '直接说"派蒙对这位新朋友了解不多"，不要硬编具体数值；③涉及精确数值（比如某个词条加多少）时说个大概，别装精确。',
     '',
     '当前情境（真实数据，可直接引用）：',
-    '卡池：' + c.version + ' ' + c.phase + '，目标角色：' + (c.target || '未选'),
+    '卡池：' + c.version + ' ' + c.phase + '，目标角色：' + (c.target || '未选') +
+      (targetElement() ? ('（' + targetElement() + '元素）') : ''),
     '用户原石 ' + c.primo + '，纠缠之缘 ' + c.fate + '，已垫 ' + c.pity + ' 抽，' + (c.guar ? '大保底' : '小保底'),
     '可抽 ' + c.pulls + ' 抽，距离硬保底 ' + Math.max(0, 90 - c.pity) + ' 抽，卡池还剩 ' + c.daysLeft + ' 天',
     '本地模型算出的到手概率：' + pct,
@@ -3544,6 +3562,7 @@ function updateAdvice() {
   var futurePulls = Math.floor(futurePrimo / 160);
   var pulls = Math.floor(primo / 160) + fate;
   var prob = targetProbability(pity, pulls, guaranteed);
+  lastProb = prob;
   var probWithFuture = targetProbability(pity, pulls + futurePulls, guaranteed);
   var toPity = 90 - pity;
   var need90 = pullsUntil(0.9, pity, guaranteed, 500);
