@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T23:53:08.314032+08:00",
+  "updated": "2026-12-05T02:53:37.561590+08:00",
   "source": "miyouverse.reh.tw",
   "current": {
     "version": "7.2",
@@ -75,72 +75,6 @@
     ]
   },
   "history": [
-    {
-      "version": "5.1",
-      "phase": 1,
-      "start": null,
-      "end": "2024-10-29T17:59:00+08:00",
-      "url": "https://miyouverse.reh.tw/archives/6946",
-      "title": "5.1版本活动祈愿公告第一期",
-      "characters": [
-        {
-          "title": "煅火的祝赐",
-          "five": [
-            {
-              "name": "希诺宁",
-              "element": "岩"
-            }
-          ],
-          "four": [
-            {
-              "name": "多莉",
-              "element": "雷"
-            },
-            {
-              "name": "坎蒂丝",
-              "element": "水"
-            },
-            {
-              "name": "柯莱",
-              "element": "草"
-            }
-          ]
-        },
-        {
-          "title": "千云繪羽织",
-          "five": [
-            {
-              "name": "千织",
-              "element": "岩"
-            }
-          ],
-          "four": [
-            {
-              "name": "多莉",
-              "element": "雷"
-            },
-            {
-              "name": "坎蒂丝",
-              "element": "水"
-            },
-            {
-              "name": "柯莱",
-              "element": "草"
-            }
-          ]
-        }
-      ],
-      "weapons": {
-        "five": [
-          "岩峰巡歌",
-          "有乐御帘切"
-        ],
-        "four": [
-          "祭礼大剑"
-        ]
-      },
-      "mixed": []
-    },
     {
       "version": "5.1",
       "phase": 2,
@@ -277,7 +211,7 @@
       "startInferred": true
     },
     {
-      "version": "5.0",
+      "version": "4.2",
       "phase": 1,
       "start": "2024-12-10T17:59:00+08:00",
       "end": "2025-11-11T17:59:00+08:00",
@@ -345,7 +279,7 @@
       "startInferred": true
     },
     {
-      "version": "7.3",
+      "version": "5.1",
       "phase": 1,
       "start": "2025-11-11T17:59:00+08:00",
       "end": "2025-12-23T17:59:00+08:00",
@@ -653,5 +587,5 @@
     }
   ],
   "live": true,
-  "generated": "2026-12-04T15:53:08"
+  "generated": "2026-12-04T18:53:37"
 }
