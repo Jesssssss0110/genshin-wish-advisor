@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T12:08:09.590501+08:00",
+  "updated": "2026-12-04T14:57:54.437415+08:00",
   "source": "miyouverse.reh.tw",
   "current": {
     "version": "7.2",
@@ -280,6 +280,74 @@
       "version": "3.4",
       "phase": 1,
       "start": "2024-12-10T17:59:00+08:00",
+      "end": "2025-11-11T17:59:00+08:00",
+      "url": "https://miyouverse.reh.tw/archives/8974",
+      "title": "「月之二」版本活动祈愿公告第一期",
+      "characters": [
+        {
+          "title": "赤砂的誘言",
+          "five": [
+            {
+              "name": "奈芙尔",
+              "element": "草"
+            }
+          ],
+          "four": [
+            {
+              "name": "行秋",
+              "element": "水"
+            },
+            {
+              "name": "柯莱",
+              "element": "草"
+            },
+            {
+              "name": "瑶瑶",
+              "element": "草"
+            }
+          ]
+        },
+        {
+          "title": "眾水的颂诗",
+          "five": [
+            {
+              "name": "芙宁娜",
+              "element": "水"
+            }
+          ],
+          "four": [
+            {
+              "name": "行秋",
+              "element": "水"
+            },
+            {
+              "name": "柯莱",
+              "element": "草"
+            },
+            {
+              "name": "瑶瑶",
+              "element": "草"
+            }
+          ]
+        }
+      ],
+      "weapons": {
+        "five": [
+          "真语秘匣",
+          "静水流涌之辉"
+        ],
+        "four": [
+          "织月者的曙色",
+          "钟剑"
+        ]
+      },
+      "mixed": [],
+      "startInferred": true
+    },
+    {
+      "version": "3.8",
+      "phase": 1,
+      "start": "2025-11-11T17:59:00+08:00",
       "end": "2025-12-23T17:59:00+08:00",
       "url": "https://miyouverse.reh.tw/archives/9175",
       "title": "「月之三」版本活动祈愿公告第一期",
@@ -585,5 +653,5 @@
     }
   ],
   "live": true,
-  "generated": "2026-12-04T04:08:09"
+  "generated": "2026-12-04T06:57:54"
 }
