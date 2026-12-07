@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T11:56:51.956788+08:00",
+  "updated": "2026-12-07T15:14:15.634983+08:00",
   "source": "miyouverse.reh.tw",
   "current": {
     "version": "7.2",
@@ -212,6 +212,74 @@
       "version": "5.2",
       "phase": 1,
       "start": "2024-11-19T14:59:00+08:00",
+      "end": "2024-12-10T17:59:00+08:00",
+      "url": "https://miyouverse.reh.tw/archives/7215",
+      "title": "5.2版本活动祈愿公告第一期",
+      "characters": [
+        {
+          "title": "飲羽散红",
+          "five": [
+            {
+              "name": "恰斯卡",
+              "element": "風"
+            }
+          ],
+          "four": [
+            {
+              "name": "欧洛伦",
+              "element": "雷"
+            },
+            {
+              "name": "砂糖",
+              "element": "風"
+            },
+            {
+              "name": "芭芭拉",
+              "element": "水"
+            }
+          ]
+        },
+        {
+          "title": "光与影的戲术",
+          "five": [
+            {
+              "name": "林尼",
+              "element": "火"
+            }
+          ],
+          "four": [
+            {
+              "name": "欧洛伦",
+              "element": "雷"
+            },
+            {
+              "name": "砂糖",
+              "element": "風"
+            },
+            {
+              "name": "芭芭拉",
+              "element": "水"
+            }
+          ]
+        }
+      ],
+      "weapons": {
+        "five": [
+          "星鹫赤羽",
+          "最初的大魔术"
+        ],
+        "four": [
+          "乘浪的回旋",
+          "笛剑"
+        ]
+      },
+      "mixed": [],
+      "startInferred": true
+    },
+    {
+      "version": "4.7",
+      "phase": 1,
+      "start": "2024-12-10T17:59:00+08:00",
       "end": "2025-11-11T17:59:00+08:00",
       "url": "https://miyouverse.reh.tw/archives/8974",
       "title": "「月之二」版本活动祈愿公告第一期",
@@ -517,5 +585,5 @@
     }
   ],
   "live": true,
-  "generated": "2026-12-07T03:56:51"
+  "generated": "2026-12-07T07:14:15"
 }
