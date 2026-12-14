@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T08:25:19.808708+08:00",
+  "updated": "2026-12-15T02:19:58.414159+08:00",
   "source": "miyouverse.reh.tw",
   "current": {
     "version": "7.2",
@@ -76,210 +76,9 @@
   },
   "history": [
     {
-      "version": "5.1",
+      "version": "3.3",
       "phase": 1,
       "start": null,
-      "end": "2024-10-29T17:59:00+08:00",
-      "url": "https://miyouverse.reh.tw/archives/6946",
-      "title": "5.1版本活动祈愿公告第一期",
-      "characters": [
-        {
-          "title": "煅火的祝赐",
-          "five": [
-            {
-              "name": "希诺宁",
-              "element": "岩"
-            }
-          ],
-          "four": [
-            {
-              "name": "多莉",
-              "element": "雷"
-            },
-            {
-              "name": "坎蒂丝",
-              "element": "水"
-            },
-            {
-              "name": "柯莱",
-              "element": "草"
-            }
-          ]
-        },
-        {
-          "title": "千云繪羽织",
-          "five": [
-            {
-              "name": "千织",
-              "element": "岩"
-            }
-          ],
-          "four": [
-            {
-              "name": "多莉",
-              "element": "雷"
-            },
-            {
-              "name": "坎蒂丝",
-              "element": "水"
-            },
-            {
-              "name": "柯莱",
-              "element": "草"
-            }
-          ]
-        }
-      ],
-      "weapons": {
-        "five": [
-          "岩峰巡歌",
-          "有乐御帘切"
-        ],
-        "four": [
-          "祭礼大剑"
-        ]
-      },
-      "mixed": []
-    },
-    {
-      "version": "5.1",
-      "phase": 2,
-      "start": "2024-10-29T18:00:00+08:00",
-      "end": "2024-11-19T14:59:00+08:00",
-      "url": "https://miyouverse.reh.tw/archives/7056",
-      "title": "5.1版本活动祈愿公告第二期",
-      "characters": [
-        {
-          "title": "月草的赐慧",
-          "five": [
-            {
-              "name": "纳西妲",
-              "element": "草"
-            }
-          ],
-          "four": [
-            {
-              "name": "赛索斯",
-              "element": "雷"
-            },
-            {
-              "name": "行秋",
-              "element": "水"
-            },
-            {
-              "name": "久岐忍",
-              "element": "雷"
-            }
-          ]
-        },
-        {
-          "title": "赤團开时",
-          "five": [
-            {
-              "name": "胡桃",
-              "element": "火"
-            }
-          ],
-          "four": [
-            {
-              "name": "赛索斯",
-              "element": "雷"
-            },
-            {
-              "name": "行秋",
-              "element": "水"
-            },
-            {
-              "name": "久岐忍",
-              "element": "雷"
-            }
-          ]
-        }
-      ],
-      "weapons": {
-        "five": [
-          "千夜浮梦",
-          "护摩之杖"
-        ],
-        "four": [
-          "硕果钩",
-          "匣里龙吟"
-        ]
-      },
-      "mixed": []
-    },
-    {
-      "version": "5.2",
-      "phase": 1,
-      "start": "2024-11-19T14:59:00+08:00",
-      "end": "2024-12-10T17:59:00+08:00",
-      "url": "https://miyouverse.reh.tw/archives/7215",
-      "title": "5.2版本活动祈愿公告第一期",
-      "characters": [
-        {
-          "title": "飲羽散红",
-          "five": [
-            {
-              "name": "恰斯卡",
-              "element": "風"
-            }
-          ],
-          "four": [
-            {
-              "name": "欧洛伦",
-              "element": "雷"
-            },
-            {
-              "name": "砂糖",
-              "element": "風"
-            },
-            {
-              "name": "芭芭拉",
-              "element": "水"
-            }
-          ]
-        },
-        {
-          "title": "光与影的戲术",
-          "five": [
-            {
-              "name": "林尼",
-              "element": "火"
-            }
-          ],
-          "four": [
-            {
-              "name": "欧洛伦",
-              "element": "雷"
-            },
-            {
-              "name": "砂糖",
-              "element": "風"
-            },
-            {
-              "name": "芭芭拉",
-              "element": "水"
-            }
-          ]
-        }
-      ],
-      "weapons": {
-        "five": [
-          "星鹫赤羽",
-          "最初的大魔术"
-        ],
-        "four": [
-          "乘浪的回旋",
-          "笛剑"
-        ]
-      },
-      "mixed": [],
-      "startInferred": true
-    },
-    {
-      "version": "2.7",
-      "phase": 1,
-      "start": "2024-12-10T17:59:00+08:00",
       "end": "2025-11-11T17:59:00+08:00",
       "url": "https://miyouverse.reh.tw/archives/8974",
       "title": "「月之二」版本活动祈愿公告第一期",
@@ -341,13 +140,80 @@
           "钟剑"
         ]
       },
+      "mixed": []
+    },
+    {
+      "version": "5.2",
+      "phase": 1,
+      "start": "2025-11-11T17:59:00+08:00",
+      "end": "2025-12-23T17:59:00+08:00",
+      "url": "https://miyouverse.reh.tw/archives/9175",
+      "title": "「月之三」版本活动祈愿公告第一期",
+      "characters": [
+        {
+          "title": "白礜赤成",
+          "five": [
+            {
+              "name": "杜林",
+              "element": "火"
+            }
+          ],
+          "four": [
+            {
+              "name": "雅珂达",
+              "element": "風"
+            },
+            {
+              "name": "班尼特",
+              "element": "火"
+            },
+            {
+              "name": "珐露珊",
+              "element": "風"
+            }
+          ]
+        },
+        {
+          "title": "杯装之诗",
+          "five": [
+            {
+              "name": "温迪",
+              "element": "風"
+            }
+          ],
+          "four": [
+            {
+              "name": "雅珂达",
+              "element": "風"
+            },
+            {
+              "name": "班尼特",
+              "element": "火"
+            },
+            {
+              "name": "珐露珊",
+              "element": "風"
+            }
+          ]
+        }
+      ],
+      "weapons": {
+        "five": [
+          "黑蚀",
+          "黎明破晓之史"
+        ],
+        "four": [
+          "暗巷闪光",
+          "雨裁"
+        ]
+      },
       "mixed": [],
       "startInferred": true
     },
     {
       "version": "7.1",
       "phase": 1,
-      "start": "2025-11-11T17:59:00+08:00",
+      "start": "2025-12-23T17:59:00+08:00",
       "end": "2026-10-13T17:59:00+08:00",
       "url": "https://miyouverse.reh.tw/archives/10407",
       "title": "7.1版本活动祈愿公告第一期",
@@ -546,6 +412,74 @@
       },
       "mixed": [],
       "startInferred": true
+    },
+    {
+      "version": "7.3",
+      "phase": 1,
+      "start": "2026-12-15T14:59:00+08:00",
+      "end": "2027-01-05T17:59:00+08:00",
+      "url": "https://miyouverse.reh.tw/archives/12368",
+      "title": "7.3版本活动祈愿公告第一期",
+      "characters": [
+        {
+          "title": "极夜初晓时",
+          "five": [
+            {
+              "name": "安娜丝塔夏",
+              "element": "冰"
+            }
+          ],
+          "four": [
+            {
+              "name": "阿罗夏",
+              "element": "雷"
+            },
+            {
+              "name": "莱依拉",
+              "element": "冰"
+            },
+            {
+              "name": "砂糖",
+              "element": "風"
+            }
+          ]
+        },
+        {
+          "title": "奉星執仪",
+          "five": [
+            {
+              "name": "达妮卡",
+              "element": "雷"
+            }
+          ],
+          "four": [
+            {
+              "name": "阿罗夏",
+              "element": "雷"
+            },
+            {
+              "name": "莱依拉",
+              "element": "冰"
+            },
+            {
+              "name": "砂糖",
+              "element": "風"
+            }
+          ]
+        }
+      ],
+      "weapons": {
+        "five": [
+          "銀晝",
+          "春潮"
+        ],
+        "four": [
+          "柔风游弦",
+          "匣里龙吟"
+        ]
+      },
+      "mixed": [],
+      "startInferred": true
     }
   ],
   "leaks": [
@@ -585,5 +519,5 @@
     }
   ],
   "live": true,
-  "generated": "2026-12-14T00:25:19"
+  "generated": "2026-12-14T18:19:58"
 }
